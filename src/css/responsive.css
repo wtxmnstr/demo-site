@@ -1,0 +1,183 @@
+/* Адаптивные правила: mobile-first; контрольные ширины 320 / 375 / 768 / 1024 / 1440. */
+
+@media (min-width: 360px) {
+  .header__actions {
+    column-gap: var(--sp-2);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--gutter-wide);
+    --section-y: var(--section-y-wide);
+    --grid-gap: var(--grid-gap-wide);
+    --hero-overlay: 0.7;
+    --fs-hero: clamp(3.75rem, 7vw, 5rem);
+    --fs-h2: clamp(2.375rem, 3.5vw, 2.875rem);
+    --fs-h3: 1.25rem;
+    --fs-body: 1.0625rem;
+    --fs-price: 1.375rem;
+    --fs-meta: 0.8125rem;
+  }
+
+  .container {
+    max-width: var(--container-768);
+  }
+
+  .button {
+    flex: 0 1 auto;
+  }
+
+  .header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .header__nav {
+    display: block;
+  }
+
+  .header__actions {
+    grid-column: 3;
+    flex-wrap: nowrap;
+  }
+
+  .header__phone {
+    font-size: var(--fs-body);
+  }
+
+  .hero__title {
+    max-width: 20ch;
+  }
+
+  .hero__meta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .prices__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--grid-gap);
+  }
+
+  .prices__side {
+    justify-self: end;
+  }
+
+  .price-row {
+    grid-template-columns: var(--sp-5) minmax(0, auto) minmax(var(--sp-4), 1fr) auto;
+    column-gap: var(--sp-2);
+    row-gap: var(--sp-0);
+    align-items: baseline;
+  }
+
+  .price-row__leader {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
+    margin-bottom: var(--sp-1);
+    border-bottom: var(--border-hair) dotted var(--on-dark-soft);
+  }
+
+  .price-row__value {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .contacts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .map__frame {
+    aspect-ratio: var(--map-ratio-wide);
+  }
+
+  .reviews__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .float-call {
+    display: none;
+  }
+
+  .scroll-top {
+    bottom: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-hero: clamp(3.75rem, 6vw, 5rem);
+    --fs-h2: clamp(2.375rem, 3vw, 2.875rem);
+    --fs-h3: 1.375rem;
+    --fs-price: 1.5rem;
+  }
+
+  .container {
+    max-width: var(--container-1024);
+  }
+
+  .header__phone {
+    font-size: var(--fs-price);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--grid-gap);
+  }
+
+  .hero__content {
+    grid-column: 1;
+    max-width: none;
+  }
+
+  .hero__slider-controls {
+    grid-column: 2;
+    align-self: end;
+    justify-self: end;
+  }
+
+  .hero__title {
+    max-width: 24ch;
+  }
+
+  .prices__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .contacts__grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --gutter: var(--sp-0);
+    --section-y: var(--section-y-max);
+  }
+
+  .container {
+    max-width: var(--container-1440);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero__slide,
+  .button,
+  .float-call,
+  .scroll-top {
+    transition: none;
+  }
+}
